@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <style name="Theme.ShowStream" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- Fondo oscuro de marca mientras arranca la app (antes de que pinte Compose) -->
+    <style name="Theme.ShowStream" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/brand_ink</item>
+    </style>
 </resources>

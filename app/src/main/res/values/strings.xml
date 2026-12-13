@@ -1,3 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ShowStream</string>
+    <string name="app_tagline">Tu catálogo de series</string>
+    <string name="logo_description">Logo de ShowStream</string>
+
+    <!-- Login -->
+    <string name="login_title">Inicia sesión</string>
+    <string name="login_subtitle">Accede a tu catálogo de series</string>
+    <string name="field_email">Email</string>
+    <string name="field_password">Contraseña</string>
+    <string name="field_repeat_password">Repetir contraseña</string>
+    <string name="action_login">Iniciar sesión</string>
+    <string name="action_go_register">¿No tienes cuenta? Regístrate</string>
+    <string name="action_show_password">Mostrar</string>
+    <string name="action_hide_password">Ocultar</string>
+    <string name="show_password_description">Mostrar contraseña</string>
+    <string name="hide_password_description">Ocultar contraseña</string>
+    <string name="logging_in">Iniciando sesión…</string>
+
+    <!-- Validación -->
+    <string name="error_email_empty">Introduce tu email</string>
+    <string name="error_email_invalid">El email no tiene un formato válido</string>
+    <string name="error_password_empty">La contraseña no puede estar vacía</string>
+    <string name="error_password_short">La contraseña debe tener al menos %1$d caracteres</string>
+    <string name="error_repeat_empty">Repite la contraseña</string>
+    <string name="error_password_mismatch">Las contraseñas no coinciden</string>
+
+    <!-- Errores de autenticación (Snackbar) -->
+    <string name="error_invalid_credentials">Email o contraseña incorrectos. Inténtalo de nuevo.</string>
+    <string name="error_email_already_registered">Este email ya está registrado.</string>
+    <string name="error_auth_network">No se pudo conectar con el servidor. Verifica tu conexión.</string>
+    <string name="error_auth_generic">Ha ocurrido un error. Inténtalo de nuevo.</string>
+
+    <!-- Registro -->
+    <string name="register_title">Crear cuenta</string>
+    <string name="register_subtitle">Regístrate para explorar el catálogo</string>
+    <string name="action_register">Registrarse</string>
+    <string name="action_go_login">¿Ya tienes cuenta? Inicia sesión</string>
+    <string name="registering">Creando cuenta…</string>
+    <string name="register_success">Cuenta creada. Ya puedes iniciar sesión.</string>
+    <string name="navigate_up">Volver</string>
+
+    <!-- Listado -->
+    <string name="shows_title">Series</string>
+    <string name="action_logout">Cerrar sesión</string>
+    <string name="logout_confirm_title">¿Cerrar sesión?</string>
+    <string name="logout_confirm_text">Se borrarán los datos guardados en este dispositivo.</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="loading_shows">Cargando series…</string>
+    <string name="error_loading_title">Error al cargar</string>
+    <string name="error_loading_shows">Error al cargar. Por favor, verifica tu conexión.</string>
+    <string name="action_retry">Reintentar</string>
+    <string name="offline_notice">Sin conexión. Mostrando series guardadas.</string>
+    <string name="empty_shows">No hay series disponibles.</string>
+    <string name="poster_description">Póster de la serie %1$s</string>
+    <string name="open_detail_hint">abrir detalle</string>
+
+    <!-- Detalle -->
+    <string name="detail_title">Detalle</string>
+    <string name="loading_detail">Cargando la ficha…</string>
+    <string name="error_loading_detail">No se ha podido cargar la serie. Verifica tu conexión.</string>
+    <string name="label_genres">Géneros</string>
+    <string name="label_premiered">Estreno</string>
+    <string name="label_rating">Puntuación media</string>
+    <string name="label_status">Estado</string>
+    <string name="label_language">Idioma</string>
+    <string name="label_network">Cadena / plataforma</string>
+    <string name="label_runtime">Duración</string>
+    <string name="label_summary">Sinopsis</string>
+    <string name="runtime_minutes">%1$d min</string>
+    <string name="rating_value">%1$s / 10</string>
+    <string name="not_available">No disponible</string>
+    <string name="action_official_site">Más info (sitio oficial)</string>
+    <string name="official_site_description">Abrir el sitio oficial de %1$s en el navegador</string>
+    <string name="error_no_browser">No hay ningún navegador instalado para abrir el enlace.</string>
 </resources>
