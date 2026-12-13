@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -159,28 +158,43 @@ private fun DetailContent(show: Show, onOpenOfficialSite: () -> Unit, modifier: 
         modifier = modifier
             .verticalScroll(rememberScrollState())
             .padding(spacing.medium),
-        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        PosterImage(
-            url = show.imageOriginal,
-            fallbackUrl = show.imageMedium, // sin conexión: la miniatura ya descargada en la lista
-            contentDescription = stringResource(R.string.poster_description, show.name),
-            modifier = Modifier
-                .fillMaxWidth(0.5f)
-                .widthIn(max = 240.dp)
-                .aspectRatio(2f / 3f)
-                .clip(MaterialTheme.shapes.medium),
-        )
-
-        Text(
-            text = show.name,
-            style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = spacing.medium)
-                .testTag(TestTags.DETAIL_TITLE)
-                .semantics { heading() },
-        )
+        // Cabecera: póster grande a la izquierda; nombre y datos principales a la derecha.
+        // Así imagen, nombre, datos, botón y el inicio de la sinopsis caben en una pantalla de móvil.
+        Row(verticalAlignment = Alignment.Top) {
+            PosterImage(
+                url = show.imageOriginal,
+                fallbackUrl = show.imageMedium, // sin conexión: la miniatura ya descargada en la lista
+                contentDescription = stringResource(R.string.poster_description, show.name),
+                modifier = Modifier
+                    .weight(0.45f)
+                    .aspectRatio(2f / 3f)
+                    .clip(MaterialTheme.shapes.medium),
+            )
+            Column(
+                modifier = Modifier
+                    .weight(0.55f)
+                    .padding(start = spacing.medium),
+                verticalArrangement = Arrangement.spacedBy(spacing.small),
+            ) {
+                Text(
+                    text = show.name,
+                    style = MaterialTheme.typography.headlineSmall,
+                    modifier = Modifier
+                        .testTag(TestTags.DETAIL_TITLE)
+                        .semantics { heading() },
+                )
+                InfoItem(stringResource(R.string.label_genres), show.genres.joinToString(", ").ifBlank { notAvailable })
+                InfoItem(stringResource(R.string.label_premiered), formatDate(show.premiered) ?: notAvailable)
+                InfoItem(
+                    stringResource(R.string.label_rating),
+                    show.ratingAverage?.let {
+                        stringResource(R.string.rating_value, String.format(Locale.getDefault(), "%.1f", it))
+                    } ?: notAvailable,
+                )
+                InfoItem(stringResource(R.string.label_status), translateStatus(show.status) ?: notAvailable)
+            }
+        }
 
         Card(
             modifier = Modifier
@@ -188,20 +202,7 @@ private fun DetailContent(show: Show, onOpenOfficialSite: () -> Unit, modifier: 
                 .padding(top = spacing.medium),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         ) {
-            Column(modifier = Modifier.padding(spacing.medium)) {
-                InfoRow(stringResource(R.string.label_genres), show.genres.joinToString(", ").ifBlank { notAvailable })
-                InfoDivider()
-                InfoRow(stringResource(R.string.label_premiered), formatDate(show.premiered) ?: notAvailable)
-                InfoDivider()
-                InfoRow(
-                    stringResource(R.string.label_rating),
-                    show.ratingAverage?.let {
-                        stringResource(R.string.rating_value, String.format(Locale.getDefault(), "%.1f", it))
-                    } ?: notAvailable,
-                )
-                InfoDivider()
-                InfoRow(stringResource(R.string.label_status), translateStatus(show.status) ?: notAvailable)
-                InfoDivider()
+            Column(modifier = Modifier.padding(horizontal = spacing.medium, vertical = spacing.small)) {
                 InfoRow(stringResource(R.string.label_language), show.language ?: notAvailable)
                 InfoDivider()
                 InfoRow(stringResource(R.string.label_network), show.networkName ?: notAvailable)
@@ -220,7 +221,7 @@ private fun DetailContent(show: Show, onOpenOfficialSite: () -> Unit, modifier: 
                 onClick = onOpenOfficialSite,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(min = 52.dp)
+                    .heightIn(min = 48.dp)
                     .padding(top = spacing.medium)
                     .semantics { contentDescription = buttonDescription },
             ) {
@@ -233,7 +234,7 @@ private fun DetailContent(show: Show, onOpenOfficialSite: () -> Unit, modifier: 
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = spacing.large)
+                .padding(top = spacing.medium)
                 .semantics { heading() },
         )
         Text(
@@ -243,6 +244,19 @@ private fun DetailContent(show: Show, onOpenOfficialSite: () -> Unit, modifier: 
                 .fillMaxWidth()
                 .padding(top = spacing.small, bottom = spacing.large),
         )
+    }
+}
+
+/** Dato en vertical (etiqueta encima, valor debajo) para la columna junto al póster. */
+@Composable
+private fun InfoItem(label: String, value: String) {
+    Column(modifier = Modifier.semantics(mergeDescendants = true) {}) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(text = value, style = MaterialTheme.typography.bodyMedium)
     }
 }
 
