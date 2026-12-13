@@ -54,8 +54,7 @@ fun LoadingView(message: String, modifier: Modifier = Modifier) {
 }
 
 /**
- * Estado de error: icono + título + explicación + botón Reintentar, todo centrado.
- * liveRegion Assertive: TalkBack lo anuncia en cuanto aparece.
+ * Estado de error: icono + mensaje + botón Reintentar, todo centrado.
  */
 @Composable
 fun ErrorView(message: String, onRetry: () -> Unit, modifier: Modifier = Modifier) {
@@ -74,26 +73,15 @@ fun ErrorView(message: String, onRetry: () -> Unit, modifier: Modifier = Modifie
             tint = MaterialTheme.colorScheme.error,
             modifier = Modifier.size(56.dp),
         )
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.semantics(mergeDescendants = true) {
-                liveRegion = LiveRegionMode.Assertive
-            },
-        ) {
-            Text(
-                text = stringResource(R.string.error_loading_title),
-                style = MaterialTheme.typography.titleLarge,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = spacing.medium),
-            )
-            Text(
-                text = message,
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = spacing.small),
-            )
-        }
+        // Un solo texto con todo el mensaje: TalkBack lo anuncia en cuanto aparece (liveRegion).
+        Text(
+            text = message,
+            style = MaterialTheme.typography.titleMedium,
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .padding(top = spacing.medium)
+                .semantics { liveRegion = LiveRegionMode.Assertive },
+        )
         Button(
             onClick = onRetry,
             modifier = Modifier
