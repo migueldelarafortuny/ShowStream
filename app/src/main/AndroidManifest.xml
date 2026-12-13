@@ -5,7 +5,9 @@
     <!-- Necesario para Retrofit (TV Maze y login) y para cargar los pósters -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- ShowStreamApp crea una sola vez el AppContainer con todas las dependencias -->
     <application
+        android:name=".ShowStreamApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
