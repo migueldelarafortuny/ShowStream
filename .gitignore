@@ -13,3 +13,15 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Ajustes locales de Android Studio
+/.idea/
+
+# Firma de la app: nunca al repositorio
+*.jks
+*.keystore
+
+# Artefactos de release (van en el ZIP, no en el repo)
+*.apk
+*.aab
+/app/release/
