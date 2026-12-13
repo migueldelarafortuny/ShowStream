@@ -71,6 +71,10 @@
     <string name="runtime_minutes">%1$d min</string>
     <string name="rating_value">%1$s / 10</string>
     <string name="not_available">No disponible</string>
+    <string name="status_running">En emisión</string>
+    <string name="status_ended">Finalizada</string>
+    <string name="status_tbd">Por determinar</string>
+    <string name="status_in_development">En desarrollo</string>
     <string name="action_official_site">Más info (sitio oficial)</string>
     <string name="official_site_description">Abrir el sitio oficial de %1$s en el navegador</string>
     <string name="error_no_browser">No hay ningún navegador instalado para abrir el enlace.</string>

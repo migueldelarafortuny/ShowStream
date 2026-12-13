@@ -8,6 +8,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import es.lasalle.showstream.ui.detail.DetailRoute
 import es.lasalle.showstream.ui.login.LoginRoute
 import es.lasalle.showstream.ui.shows.ShowsRoute
 import es.lasalle.showstream.ui.splash.SplashRoute
@@ -50,11 +51,21 @@ fun AppNavHost(
 
         composable(AppDestination.Shows.route) {
             ShowsRoute(
-                // El detalle llega en la Tarea 3: de momento pulsar una serie no navega.
-                onNavigateToDetail = { },
+                // Se pasa solo el id de la serie, nunca el objeto.
+                onNavigateToDetail = { id ->
+                    navController.navigate(AppDestination.Detail.createRoute(id)) { launchSingleTop = true }
+                },
                 // Tras el logout no se puede volver a la lista sin autenticarse.
                 onLoggedOut = { navController.navigateClearingBackStack(AppDestination.Login.createRoute()) },
             )
+        }
+
+        composable(
+            route = AppDestination.Detail.route,
+            arguments = listOf(navArgument(AppDestination.Detail.ARG_SHOW_ID) { type = NavType.IntType }),
+        ) {
+            // El DetailViewModel lee el id de su SavedStateHandle.
+            DetailRoute(onNavigateUp = { navController.navigateUp() })
         }
     }
 }
