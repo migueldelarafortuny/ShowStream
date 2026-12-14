@@ -10,6 +10,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import es.lasalle.showstream.ui.detail.DetailRoute
 import es.lasalle.showstream.ui.login.LoginRoute
+import es.lasalle.showstream.ui.register.RegisterRoute
 import es.lasalle.showstream.ui.shows.ShowsRoute
 import es.lasalle.showstream.ui.splash.SplashRoute
 
@@ -46,6 +47,20 @@ fun AppNavHost(
             LoginRoute(
                 // Tras el login no se puede volver ni al formulario ni al Splash.
                 onLoginSuccess = { navController.navigateClearingBackStack(AppDestination.Shows.route) },
+                onGoToRegister = {
+                    navController.navigate(AppDestination.Register.route) { launchSingleTop = true }
+                },
+            )
+        }
+
+        composable(AppDestination.Register.route) {
+            RegisterRoute(
+                // Registro correcto → Login nuevo; Registro y Login anterior salen de la pila,
+                // así que el botón atrás no vuelve al formulario ni al Splash.
+                onRegistered = {
+                    navController.navigateClearingBackStack(AppDestination.Login.createRoute(registered = true))
+                },
+                onNavigateUp = { navController.navigateUp() },
             )
         }
 
